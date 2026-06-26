@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banking Information | Vendor Management Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --wcs-green: #008248;
+      --wcs-green-dark: #006b3c;
+      --text-dark: #161616;
+      --muted: #777777;
+      --border: #dcdcdc;
+      --field-height: 32px;
+      --font-xs: 11px;
+      --font-sm: 10px;
+      --font-base: 11px;
+      --font-md: 12px;
+      --font-lg: 13px;
+    }
+
+    html {
+      font-size: 11px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", Arial, sans-serif;
+      font-size: var(--font-base);
+      color: var(--text-dark);
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.80), rgba(255, 255, 255, 0.80)),
+        url("https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=2200&q=80") center 315px / cover fixed no-repeat;
+      overflow-x: hidden;
+    }
+
+    .portal-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-header {
+      height: 100px;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.74) 0%, rgba(0, 0, 0, 0.38) 43%, rgba(0, 0, 0, 0.70) 100%),
+        url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=80") center center / cover no-repeat;
+      color: #ffffff;
+    }
+
+    .hero-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px 16px;
+      gap: 28px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+    }
+
+    .brand-logo {
+      display: block;
+      height: 64px;
+      width: auto;
+      border-radius: 8px;
+    }
+
+    .hero-copy {
+      text-align: right;
+      padding-right: 5px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-copy h1 {
+      margin: 0 0 6px;
+      font-size: clamp(16px, 1.4vw, 22px);
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: var(--font-sm);
+      font-weight: 400;
+    }
+
+    .portal-nav {
+      min-height: 34px;
+      background: var(--wcs-green);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 24px 5px 42px;
+      gap: 12px;
+    }
+
+    .portal-nav-title {
+      font-size: 14px;
+      line-height: 1.2;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .language-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--font-md);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .language-control .form-select {
+      width: 92px;
+      min-height: 24px;
+      height: 24px;
+      border: 0;
+      border-radius: 4px;
+      padding: 3px 24px 3px 8px;
+      color: #222222;
+      font-size: var(--font-md);
+      font-weight: 500;
+      line-height: 1.3;
+      background-color: #ffffff;
+      background-position: right 8px center;
+      background-size: 11px 9px;
+      box-shadow: none;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    main {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    main::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.80), rgba(255, 255, 255, 0.80)),
+        url("https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=2200&q=80") center 24% / cover no-repeat;
+      filter: blur(2px);
+      opacity: 0.40;
+      transform: scale(1.02);
+      z-index: -2;
+    }
+
+    main::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.50);
+      z-index: -1;
+    }
+
+    .progress-wrap {
+      padding: 28px 0 34px;
+    }
+
+    .stepper {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 68px;
+    }
+
+    .stepper::before {
+      content: "";
+      position: absolute;
+      top: 16px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--wcs-green);
+      z-index: 0;
+    }
+
+    .step {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .step-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--wcs-green);
+      color: #111111;
+      font-size: var(--font-sm);
+      font-weight: 700;
+      line-height: 1;
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.50);
+    }
+
+    .step.is-active .step-circle,
+    .step.is-complete .step-circle {
+      background: var(--wcs-green);
+      color: #ffffff;
+    }
+
+    .step {
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .step:hover .step-label,
+    .step:focus-visible .step-label {
+      color: var(--wcs-green);
+      text-decoration: underline;
+    }
+
+    .step-label {
+      margin-top: 12px;
+      max-width: 190px;
+      color: #101010;
+      font-size: var(--font-xs);
+      line-height: 1.2;
+      font-weight: 600;
+    }
+
+    .step.is-active .step-label,
+    .step.is-complete .step-label {
+      color: var(--wcs-green);
+      font-weight: 700;
+    }
+
+    .form-card {
+      width: 95%;
+      max-width: 1500px;
+      margin: 0 auto 28px;
+      background: rgba(255, 255, 255, 0.70);
+      border: 1px solid rgba(255, 255, 255, 0.60);
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+
+    .form-card-header {
+      padding: 34px 42px 7px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+    }
+
+    .form-card-header h2 {
+      margin: 0 0 5px;
+      color: var(--wcs-green);
+      font-size: var(--font-md);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .form-card-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: var(--font-sm);
+      font-weight: 400;
+    }
+
+    .registration-form {
+      padding: 20px 42px 0;
+    }
+
+    .form-row-spaced {
+      --bs-gutter-x: 32px;
+      --bs-gutter-y: 22px;
+    }
+
+    .form-label {
+      margin-bottom: 7px;
+      color: #131313;
+      font-size: var(--font-base);
+      line-height: 1.1;
+      font-weight: 600;
+    }
+
+    .required {
+      color: #f05a4f;
+      font-weight: 700;
+    }
+
+    .bank-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .bank-toggle .btn {
+      min-width: 118px;
+      height: 28px;
+      border: 0;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      color: #141414;
+      background: #ffffff;
+      font-size: var(--font-base);
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+    }
+
+    .bank-toggle .btn.active,
+    .bank-toggle .btn[aria-pressed="true"] {
+      background: var(--wcs-green);
+      color: #ffffff;
+    }
+
+    .form-control,
+    .form-select {
+      min-height: var(--field-height);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background-color: #ffffff;
+      color: #222222;
+      font-size: var(--font-base);
+      font-weight: 400;
+      box-shadow: none;
+    }
+
+    .form-control {
+      padding: 5px 10px;
+    }
+
+    .form-select {
+      padding: 5px 34px 5px 10px;
+      background-position: right 12px center;
+      background-size: 14px 11px;
+      cursor: pointer;
+    }
+
+    .form-control::placeholder {
+      color: #999999;
+      opacity: 1;
+    }
+
+    .form-control:focus,
+    .form-select:focus,
+    .language-control .form-select:focus,
+    .tax-radio .form-check-input:focus,
+    .upload-button:focus-visible,
+    .primary-action:focus-visible {
+      border-color: var(--wcs-green);
+      box-shadow: 0 0 0 3px rgba(0, 130, 72, 0.15);
+      outline: 0;
+    }
+
+    .tax-radio {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      min-height: var(--field-height);
+      padding-top: 1px;
+    }
+
+    .tax-radio .form-check {
+      display: inline-flex;
+      align-items: center;
+      min-height: 0;
+      margin: 0;
+      padding-left: 0;
+      gap: 8px;
+    }
+
+    .tax-radio .form-check-input {
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      border: 1px solid #c9c9c9;
+      box-shadow: none;
+      cursor: pointer;
+    }
+
+    .tax-radio .form-check-input:checked {
+      background-color: var(--wcs-green);
+      border-color: var(--wcs-green);
+    }
+
+    .tax-radio .form-check-label {
+      font-size: var(--font-base);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .file-control {
+      display: flex;
+      min-height: var(--field-height);
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid #a8a8a8;
+      border-radius: 4px;
+      background: #ffffff;
+    }
+
+    .file-control input[type="file"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+
+    .upload-button,
+    .file-name {
+      min-height: var(--field-height);
+      display: inline-flex;
+      align-items: center;
+      background: #ffffff;
+      color: #777777;
+      font-size: var(--font-base);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .upload-button {
+      flex: 0 0 52%;
+      justify-content: center;
+      gap: 11px;
+      border: 0;
+      border-right: 1px solid #a8a8a8;
+      cursor: pointer;
+    }
+
+    .upload-button .bi {
+      color: #111111;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .file-name {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 0 10px;
+      color: #777777;
+    }
+
+    .action-bar {
+      margin: 42px -42px 0;
+      padding: 38px 42px 31px;
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      border-top: 1px solid rgba(0, 0, 0, 0.14);
+    }
+
+    .primary-action {
+      width: 200px;
+      height: 36px;
+      border: 0;
+      border-radius: 5px;
+      background: var(--wcs-green);
+      color: #ffffff;
+      font-size: var(--font-md);
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .primary-action:hover {
+      background: var(--wcs-green-dark);
+      color: #ffffff;
+    }
+
+    .primary-action:active {
+      transform: translateY(1px);
+    }
+
+    .portal-footer {
+      background: var(--wcs-green);
+      color: #ffffff;
+      text-align: center;
+      padding: 18px 15px 16px;
+    }
+
+    .portal-footer strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: var(--font-base);
+      line-height: 1.1;
+      font-weight: 800;
+    }
+
+    .portal-footer span {
+      display: block;
+      font-size: var(--font-sm);
+      line-height: 1.2;
+      font-weight: 400;
+    }
+
+    @media (max-width: 1199.98px) {
+      .hero-inner {
+        padding-inline: 34px;
+      }
+
+      .portal-nav {
+        padding-inline: 34px;
+      }
+
+      .stepper {
+        padding-inline: 36px;
+      }
+
+      .step-label {
+        max-width: 145px;
+        font-size: var(--font-xs);
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .hero-header {
+        height: auto;
+        min-height: 154px;
+      }
+
+      .hero-inner {
+        align-items: flex-start;
+        padding: 19px 20px 18px;
+      }
+
+      .brand-logo {
+        height: 56px;
+      }
+
+      .hero-copy {
+        padding-top: 8px;
+      }
+
+      .hero-copy h1 {
+        font-size: 16px;
+      }
+
+      .hero-copy p {
+        font-size: var(--font-sm);
+      }
+
+      .portal-nav {
+        min-height: 34px;
+        padding: 5px 14px;
+      }
+
+      .portal-nav-title {
+        font-size: var(--font-lg);
+      }
+
+      .language-control {
+        gap: 8px;
+        font-size: var(--font-base);
+      }
+
+      .language-control .form-select {
+        width: 90px;
+        min-height: 24px;
+        height: 24px;
+        padding: 3px 24px 3px 8px;
+        font-size: var(--font-base);
+      }
+
+      .progress-wrap {
+        padding: 20px 16px 24px;
+      }
+
+      .stepper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 14px;
+        padding: 0;
+      }
+
+      .stepper::before {
+        display: none;
+      }
+
+      .step {
+        padding: 10px 8px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.48);
+      }
+
+      .step-circle {
+        width: 28px;
+        height: 28px;
+        font-size: var(--font-xs);
+      }
+
+      .step-label {
+        margin-top: 6px;
+        max-width: 100%;
+        min-height: 24px;
+        font-size: var(--font-xs);
+      }
+
+      .form-card {
+        width: calc(100% - 28px);
+      }
+
+      .form-card-header {
+        padding: 24px 20px 12px;
+      }
+
+      .registration-form {
+        padding: 17px 20px 0;
+      }
+
+      .form-row-spaced {
+        --bs-gutter-y: 18px;
+      }
+
+      .tax-radio,
+      .bank-toggle {
+        gap: 18px;
+      }
+
+      .action-bar {
+        margin: 31px -20px 0;
+        padding: 26px 20px 27px;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .primary-action {
+        width: min(200px, 100%);
+      }
+    }
+
+    @media (max-width: 430px) {
+      .hero-inner {
+        flex-direction: column;
+        gap: 11px;
+      }
+
+      .hero-copy {
+        width: 100%;
+        text-align: left;
+        padding: 0;
+      }
+
+      .portal-nav {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .language-control {
+        width: 100%;
+        justify-content: flex-end;
+      }
+
+      .stepper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="portal-shell">
+    <header class="hero-header">
+      <div class="hero-inner">
+        <a class="brand-lockup text-decoration-none" href="index.html" aria-label="Wildlife Conservation Society home">
+          <img src="images/wcs-logo.png" alt="WCS logo featuring a stylized green and blue W above the letters WCS" class="brand-logo" width="82" height="64">
+        </a>
+        <div class="hero-copy">
+          <h1>Vendor Management Portal</h1>
+          <p>New here? Create your vendor profile and join our network.</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="portal-nav" aria-label="Vendor registration navigation">
+      <div class="portal-nav-title">Vendor Registration</div>
+      <label class="language-control" for="languageSelect">
+        <span>Change Language:</span>
+        <select id="languageSelect" class="form-select" aria-label="Change Language">
+          <option selected>English</option>
+          <option>Spanish</option>
+          <option>French</option>
+        </select>
+      </label>
+    </nav>
+
+    <main>
+      <section class="progress-wrap" aria-label="Registration progress">
+        <div class="stepper" role="list">
+          <a class="step is-complete" href="index.html" role="listitem">
+            <div class="step-circle">1</div>
+            <div class="step-label">Organizational Information</div>
+          </a>
+          <a class="step is-complete" href="taxinformation.html" role="listitem">
+            <div class="step-circle">2</div>
+            <div class="step-label">Tax Information</div>
+          </a>
+          <a class="step is-active" href="bankinginformation.html" role="listitem" aria-current="step">
+            <div class="step-circle">3</div>
+            <div class="step-label">Banking Information</div>
+          </a>
+          <a class="step" href="bankingdetails.html" role="listitem">
+            <div class="step-circle">4</div>
+            <div class="step-label">Business Details</div>
+          </a>
+          <a class="step" href="documents.html" role="listitem">
+            <div class="step-circle">5</div>
+            <div class="step-label">Documents</div>
+          </a>
+          <a class="step" href="review&submit.html" role="listitem">
+            <div class="step-circle">6</div>
+            <div class="step-label">Review &amp; Submit</div>
+          </a>
+        </div>
+      </section>
+
+      <section class="form-card" aria-labelledby="bankingInfoTitle">
+        <div class="form-card-header">
+          <h2 id="bankingInfoTitle">Banking Information</h2>
+          <p>Provide your bank account details for payments.</p>
+        </div>
+
+        <form class="registration-form" action="bankingdetails.html" novalidate>
+          <div class="mb-3">
+            <div class="form-label" id="bankAccountLabel">Bank Account<span class="required">*</span></div>
+            <div class="bank-toggle" role="group" aria-labelledby="bankAccountLabel">
+              <button type="button" class="btn active" aria-pressed="true">US Account</button>
+              <button type="button" class="btn" aria-pressed="false">Non US Account</button>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <div class="form-label" id="accountTypeLabel">Account Type<span class="required">*</span></div>
+            <div class="tax-radio" role="radiogroup" aria-labelledby="accountTypeLabel">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="accountType" id="businessAccount" required>
+                <label class="form-check-label" for="businessAccount">Business</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="accountType" id="consumerAccount" required>
+                <label class="form-check-label" for="consumerAccount">Consumer</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="row form-row-spaced">
+            <div class="col-12 col-md-6 col-xl-3">
+              <label class="form-label" for="bankName">Bank Name<span class="required">*</span></label>
+              <input id="bankName" class="form-control" type="text" placeholder="Enter Bank Name" required>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+              <label class="form-label" for="accountHolderName">Account Holder Name<span class="required">*</span></label>
+              <input id="accountHolderName" class="form-control" type="text" placeholder="Enter Account Holder Name" required>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+              <label class="form-label" for="accountNumber">Account Number<span class="required">*</span></label>
+              <input id="accountNumber" class="form-control" type="text" placeholder="Enter Account Number" required>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+              <label class="form-label" for="confirmAccountNumber">Confirm Account Number<span class="required">*</span></label>
+              <input id="confirmAccountNumber" class="form-control" type="text" placeholder="Enter Confirm Account Number" required>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-3">
+              <label class="form-label" for="countryRegionBank">Country / Region Of Bank<span class="required">*</span></label>
+              <select id="countryRegionBank" class="form-select" required>
+                <option selected disabled value="">--Select Country / Region Of Bank--</option>
+                <option>United States</option>
+                <option>Canada</option>
+                <option>Mexico</option>
+                <option>United Kingdom</option>
+                <option>India</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+              <label class="form-label" for="routingNumber">Routing Number<span class="required">*</span></label>
+              <input id="routingNumber" class="form-control" type="text" placeholder="Enter Routing Number" required>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+              <label class="form-label" for="confirmRoutingNumber">Confirm Routing Number<span class="required">*</span></label>
+              <input id="confirmRoutingNumber" class="form-control" type="text" placeholder="Enter Confirm Routing Number" required>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+              <label class="form-label" for="swiftCode">Swift / BIC Code<span class="required">*</span></label>
+              <input id="swiftCode" class="form-control" type="text" placeholder="EnterSwift / BIC Code" required>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-3">
+              <label class="form-label" for="ibanNumber">IBAN Number<span class="required">*</span></label>
+              <input id="ibanNumber" class="form-control" type="text" placeholder="Enter IBAN Number" required>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+              <label class="form-label" for="currency">Currency<span class="required">*</span></label>
+              <select id="currency" class="form-select" required>
+                <option selected disabled value="">--Select Currency--</option>
+                <option>USD</option>
+                <option>CAD</option>
+                <option>GBP</option>
+                <option>EUR</option>
+                <option>INR</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+              <label class="form-label" for="bankAddress">Bank Address<span class="required">*</span></label>
+              <input id="bankAddress" class="form-control" type="text" placeholder="Enter Bank Address" required>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+              <label class="form-label" for="city">City<span class="required">*</span></label>
+              <input id="city" class="form-control" type="text" placeholder="Enter City" required>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-3">
+              <label class="form-label" for="state">State<span class="required">*</span></label>
+              <select id="state" class="form-select" required>
+                <option selected disabled value="">--Select State--</option>
+                <option>New York</option>
+                <option>California</option>
+                <option>Texas</option>
+                <option>Florida</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+              <label class="form-label" for="postalCode">Zip / Postal Code<span class="required">*</span></label>
+              <input id="postalCode" class="form-control" type="text" placeholder="Enter Zip / Postal Code" required>
+            </div>
+            <div class="col-12 col-xl-6">
+              <label class="form-label" for="intermediaryBank">Intermediary bank (If applicable)<span class="required">*</span></label>
+              <input id="intermediaryBank" class="form-control" type="text" placeholder="Enter Intermediary bank Name" required>
+            </div>
+          </div>
+
+          <div class="form-card-header px-0 mt-5">
+            <h2>Supporting Documents</h2>
+            <p>Upload one or more of the following supporting documents.</p>
+          </div>
+
+          <div class="row form-row-spaced mt-4">
+            <div class="col-12 col-md-4">
+              <label class="form-label" for="voidedCheck">Voided Check</label>
+              <div class="file-control">
+                <input id="voidedCheck" type="file">
+                <label class="upload-button" for="voidedCheck"><i class="bi bi-upload" aria-hidden="true"></i>Choose Files</label>
+                <span class="file-name" data-file-name-for="voidedCheck">No file chosen</span>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label" for="bankVerificationLetter">Bank Verification Letter</label>
+              <div class="file-control">
+                <input id="bankVerificationLetter" type="file">
+                <label class="upload-button" for="bankVerificationLetter"><i class="bi bi-upload" aria-hidden="true"></i>Choose Files</label>
+                <span class="file-name" data-file-name-for="bankVerificationLetter">No file chosen</span>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label" for="bankStatement">Bank Statement</label>
+              <div class="file-control">
+                <input id="bankStatement" type="file">
+                <label class="upload-button" for="bankStatement"><i class="bi bi-upload" aria-hidden="true"></i>Choose Files</label>
+                <span class="file-name" data-file-name-for="bankStatement">No file chosen</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <a class="primary-action" href="taxinformation.html">Back</a>
+            <button class="primary-action" type="submit">Save &amp; Continue</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="portal-footer">
+      <strong>Wildlife Conservation Society</strong>
+      <span>2300 Southern Boulevard Bronx, New York 10460</span>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      var toggleButtons = document.querySelectorAll(".bank-toggle .btn");
+      toggleButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          toggleButtons.forEach(function (item) {
+            item.classList.remove("active");
+            item.setAttribute("aria-pressed", "false");
+          });
+          button.classList.add("active");
+          button.setAttribute("aria-pressed", "true");
+        });
+      });
+
+      var fileInputs = document.querySelectorAll('.file-control input[type="file"]');
+      fileInputs.forEach(function (input) {
+        input.addEventListener("change", function () {
+          var target = document.querySelector('[data-file-name-for="' + input.id + '"]');
+          if (!target) {
+            return;
+          }
+          target.textContent = input.files && input.files.length ? input.files[0].name : "No file chosen";
+        });
+      });
+
+      var form = document.querySelector(".registration-form");
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        window.location.href = form.getAttribute("action");
+      });
+    })();
+  </script>
+</body>
+</html>

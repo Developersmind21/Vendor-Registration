@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank You | Vendor Management Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --wcs-green: #008248;
+      --wcs-green-dark: #006b3c;
+      --text-dark: #161616;
+      --muted: #777777;
+      --border: #dcdcdc;
+      --field-height: 32px;
+      --font-xs: 11px;
+      --font-sm: 10px;
+      --font-base: 11px;
+      --font-md: 12px;
+      --font-lg: 13px;
+    }
+
+    html {
+      font-size: 11px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", Arial, sans-serif;
+      font-size: var(--font-base);
+      color: var(--text-dark);
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.80), rgba(255, 255, 255, 0.80)),
+        url("https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=2200&q=80") center 315px / cover fixed no-repeat;
+      overflow-x: hidden;
+    }
+
+    .portal-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-header {
+      height: 100px;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.74) 0%, rgba(0, 0, 0, 0.38) 43%, rgba(0, 0, 0, 0.70) 100%),
+        url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=80") center center / cover no-repeat;
+      color: #ffffff;
+    }
+
+    .hero-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px 16px;
+      gap: 28px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+    }
+
+    .brand-logo {
+      display: block;
+      height: 64px;
+      width: auto;
+      border-radius: 8px;
+    }
+
+    .hero-copy {
+      text-align: right;
+      padding-right: 5px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-copy h1 {
+      margin: 0 0 6px;
+      font-size: clamp(16px, 1.4vw, 22px);
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: var(--font-sm);
+      font-weight: 400;
+    }
+
+    .portal-nav {
+      min-height: 34px;
+      background: var(--wcs-green);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 24px 5px 42px;
+      gap: 12px;
+    }
+
+    .portal-nav-title {
+      font-size: 14px;
+      line-height: 1.2;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .language-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--font-md);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .language-control .form-select {
+      width: 92px;
+      min-height: 24px;
+      height: 24px;
+      border: 0;
+      border-radius: 4px;
+      padding: 3px 24px 3px 8px;
+      color: #222222;
+      font-size: var(--font-md);
+      font-weight: 500;
+      line-height: 1.3;
+      background-color: #ffffff;
+      background-position: right 8px center;
+      background-size: 11px 9px;
+      box-shadow: none;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    main {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    main::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.80), rgba(255, 255, 255, 0.80)),
+        url("https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=2200&q=80") center 24% / cover no-repeat;
+      filter: blur(2px);
+      opacity: 0.40;
+      transform: scale(1.02);
+      z-index: -2;
+    }
+
+    main::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.50);
+      z-index: -1;
+    }
+
+    .progress-wrap {
+      padding: 28px 0 34px;
+    }
+
+    .stepper {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 68px;
+    }
+
+    .stepper::before {
+      content: "";
+      position: absolute;
+      top: 16px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--wcs-green);
+      z-index: 0;
+    }
+
+    .step {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .step-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--wcs-green);
+      color: #111111;
+      font-size: var(--font-sm);
+      font-weight: 700;
+      line-height: 1;
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.50);
+    }
+
+    .step.is-active .step-circle,
+    .step.is-complete .step-circle {
+      background: var(--wcs-green);
+      color: #ffffff;
+    }
+
+    .step-label {
+      margin-top: 12px;
+      max-width: 190px;
+      color: #101010;
+      font-size: var(--font-xs);
+      line-height: 1.2;
+      font-weight: 600;
+    }
+
+    .step.is-active .step-label,
+    .step.is-complete .step-label {
+      color: var(--wcs-green);
+      font-weight: 700;
+    }
+
+    .form-card {
+      width: 95%;
+      max-width: 1500px;
+      margin: 0 auto 28px;
+      background: rgba(255, 255, 255, 0.70);
+      border: 1px solid rgba(255, 255, 255, 0.60);
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+
+    .form-card-header {
+      padding: 34px 42px 7px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+    }
+
+    .form-card-header h2 {
+      margin: 0 0 5px;
+      color: var(--wcs-green);
+      font-size: var(--font-md);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .form-card-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: var(--font-sm);
+      font-weight: 400;
+    }
+
+    .registration-form {
+      padding: 20px 42px 0;
+    }
+
+    .form-row-spaced {
+      --bs-gutter-x: 32px;
+      --bs-gutter-y: 22px;
+    }
+
+    .form-label {
+      margin-bottom: 7px;
+      color: #131313;
+      font-size: var(--font-base);
+      line-height: 1.1;
+      font-weight: 600;
+    }
+
+    .required {
+      color: #f05a4f;
+      font-weight: 700;
+    }
+
+    .bank-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .bank-toggle .btn {
+      min-width: 118px;
+      height: 28px;
+      border: 0;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      color: #141414;
+      background: #ffffff;
+      font-size: var(--font-base);
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+    }
+
+    .bank-toggle .btn.active,
+    .bank-toggle .btn[aria-pressed="true"] {
+      background: var(--wcs-green);
+      color: #ffffff;
+    }
+
+    .form-control,
+    .form-select {
+      min-height: var(--field-height);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background-color: #ffffff;
+      color: #222222;
+      font-size: var(--font-base);
+      font-weight: 400;
+      box-shadow: none;
+    }
+
+    .form-control {
+      padding: 5px 10px;
+    }
+
+    .form-select {
+      padding: 5px 34px 5px 10px;
+      background-position: right 12px center;
+      background-size: 14px 11px;
+      cursor: pointer;
+    }
+
+    .form-control::placeholder {
+      color: #999999;
+      opacity: 1;
+    }
+
+    .search-field {
+      position: relative;
+    }
+
+    .search-field .form-control {
+      padding-right: 34px;
+    }
+
+    .search-field .bi {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      color: #a9a9a9;
+      font-size: 16px;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px 42px;
+    }
+
+    .summary-card {
+      min-height: 236px;
+      padding: 24px 20px 18px;
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.04);
+    }
+
+    .summary-card h3 {
+      margin: 0 0 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--wcs-green);
+      font-size: var(--font-md);
+      font-weight: 800;
+    }
+
+    .summary-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .summary-label {
+      font-weight: 700;
+      color: #4d4d4d;
+    }
+
+    .summary-value {
+      color: #9a9a9a;
+    }
+
+    .details-link {
+      display: block;
+      margin-top: 22px;
+      color: var(--wcs-green);
+      font-weight: 800;
+      text-align: center;
+      text-decoration: underline;
+    }
+
+    .certification-list {
+      margin-top: 24px;
+    }
+
+    .certification-list .form-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 0 0 18px;
+      padding-left: 0;
+    }
+
+    .certification-list .form-check-input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      flex: 0 0 auto;
+      border-color: #d6d6d6;
+      border-radius: 2px;
+    }
+
+    .certification-list .form-check-label {
+      max-width: 1180px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .certification-list a {
+      color: var(--wcs-green);
+      font-weight: 800;
+    }
+
+    .thankyou-wrap {
+      min-height: 430px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 20px;
+    }
+
+    .thankyou-card {
+      width: min(760px, 100%);
+      padding: 42px 56px 38px;
+      border: 1px solid rgba(220, 220, 220, 0.95);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.10);
+      text-align: center;
+    }
+
+    .success-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: #21835c;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .thankyou-eyebrow {
+      margin: 0 0 10px;
+      color: var(--wcs-green);
+      font-size: var(--font-xs);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .thankyou-card h2 {
+      margin: 0 0 14px;
+      color: #21835c;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .thankyou-card p {
+      max-width: 560px;
+      margin: 0 auto 38px;
+      color: #1f2937;
+      font-size: var(--font-base);
+      line-height: 1.55;
+    }
+
+    .form-control:focus,
+    .form-select:focus,
+    .language-control .form-select:focus,
+    .tax-radio .form-check-input:focus,
+    .upload-button:focus-visible,
+    .primary-action:focus-visible {
+      border-color: var(--wcs-green);
+      box-shadow: 0 0 0 3px rgba(0, 130, 72, 0.15);
+      outline: 0;
+    }
+
+    .tax-radio {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      min-height: var(--field-height);
+      padding-top: 1px;
+    }
+
+    .tax-radio .form-check {
+      display: inline-flex;
+      align-items: center;
+      min-height: 0;
+      margin: 0;
+      padding-left: 0;
+      gap: 8px;
+    }
+
+    .tax-radio .form-check-input {
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      border: 1px solid #c9c9c9;
+      box-shadow: none;
+      cursor: pointer;
+    }
+
+    .tax-radio .form-check-input:checked {
+      background-color: var(--wcs-green);
+      border-color: var(--wcs-green);
+    }
+
+    .tax-radio .form-check-label {
+      font-size: var(--font-base);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .file-control {
+      display: flex;
+      min-height: var(--field-height);
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid #a8a8a8;
+      border-radius: 4px;
+      background: #ffffff;
+    }
+
+    .file-control input[type="file"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+
+    .upload-button,
+    .file-name {
+      min-height: var(--field-height);
+      display: inline-flex;
+      align-items: center;
+      background: #ffffff;
+      color: #777777;
+      font-size: var(--font-base);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .upload-button {
+      flex: 0 0 52%;
+      justify-content: center;
+      gap: 11px;
+      border: 0;
+      border-right: 1px solid #a8a8a8;
+      cursor: pointer;
+    }
+
+    .upload-button .bi {
+      color: #111111;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .file-name {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 0 10px;
+      color: #777777;
+    }
+
+    .action-bar {
+      margin: 42px -42px 0;
+      padding: 38px 42px 31px;
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      border-top: 1px solid rgba(0, 0, 0, 0.14);
+    }
+
+    .primary-action {
+      width: 200px;
+      height: 36px;
+      border: 0;
+      border-radius: 5px;
+      background: var(--wcs-green);
+      color: #ffffff;
+      font-size: var(--font-md);
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .primary-action:hover {
+      background: var(--wcs-green-dark);
+      color: #ffffff;
+    }
+
+    .primary-action:active {
+      transform: translateY(1px);
+    }
+
+    .portal-footer {
+      background: var(--wcs-green);
+      color: #ffffff;
+      text-align: center;
+      padding: 18px 15px 16px;
+    }
+
+    .portal-footer strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: var(--font-base);
+      line-height: 1.1;
+      font-weight: 800;
+    }
+
+    .portal-footer span {
+      display: block;
+      font-size: var(--font-sm);
+      line-height: 1.2;
+      font-weight: 400;
+    }
+
+    @media (max-width: 1199.98px) {
+      .hero-inner {
+        padding-inline: 34px;
+      }
+
+      .portal-nav {
+        padding-inline: 34px;
+      }
+
+      .stepper {
+        padding-inline: 36px;
+      }
+
+      .step-label {
+        max-width: 145px;
+        font-size: var(--font-xs);
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .hero-header {
+        height: auto;
+        min-height: 154px;
+      }
+
+      .hero-inner {
+        align-items: flex-start;
+        padding: 19px 20px 18px;
+      }
+
+      .brand-logo {
+        height: 56px;
+      }
+
+      .hero-copy {
+        padding-top: 8px;
+      }
+
+      .hero-copy h1 {
+        font-size: 16px;
+      }
+
+      .hero-copy p {
+        font-size: var(--font-sm);
+      }
+
+      .portal-nav {
+        min-height: 34px;
+        padding: 5px 14px;
+      }
+
+      .portal-nav-title {
+        font-size: var(--font-lg);
+      }
+
+      .language-control {
+        gap: 8px;
+        font-size: var(--font-base);
+      }
+
+      .language-control .form-select {
+        width: 90px;
+        min-height: 24px;
+        height: 24px;
+        padding: 3px 24px 3px 8px;
+        font-size: var(--font-base);
+      }
+
+      .progress-wrap {
+        padding: 20px 16px 24px;
+      }
+
+      .stepper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 14px;
+        padding: 0;
+      }
+
+      .stepper::before {
+        display: none;
+      }
+
+      .step {
+        padding: 10px 8px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.48);
+      }
+
+      .step-circle {
+        width: 28px;
+        height: 28px;
+        font-size: var(--font-xs);
+      }
+
+      .step-label {
+        margin-top: 6px;
+        max-width: 100%;
+        min-height: 24px;
+        font-size: var(--font-xs);
+      }
+
+      .form-card {
+        width: calc(100% - 28px);
+      }
+
+      .form-card-header {
+        padding: 24px 20px 12px;
+      }
+
+      .registration-form {
+        padding: 17px 20px 0;
+      }
+
+      .form-row-spaced {
+        --bs-gutter-y: 18px;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .tax-radio,
+      .bank-toggle {
+        gap: 18px;
+      }
+
+      .action-bar {
+        margin: 31px -20px 0;
+        padding: 26px 20px 27px;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .primary-action {
+        width: min(200px, 100%);
+      }
+    }
+
+    @media (max-width: 430px) {
+      .hero-inner {
+        flex-direction: column;
+        gap: 11px;
+      }
+
+      .hero-copy {
+        width: 100%;
+        text-align: left;
+        padding: 0;
+      }
+
+      .portal-nav {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .language-control {
+        width: 100%;
+        justify-content: flex-end;
+      }
+
+      .stepper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="portal-shell">
+    <header class="hero-header">
+      <div class="hero-inner">
+        <a class="brand-lockup text-decoration-none" href="index.html" aria-label="Wildlife Conservation Society home">
+          <img src="images/wcs-logo.png" alt="WCS logo featuring a stylized green and blue W above the letters WCS" class="brand-logo" width="82" height="64">
+        </a>
+        <div class="hero-copy">
+          <h1>Vendor Management Portal</h1>
+          <p>New here? Create your vendor profile and join our network.</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="portal-nav" aria-label="Vendor registration navigation">
+      <div class="portal-nav-title">Vendor Registration</div>
+      <label class="language-control" for="languageSelect">
+        <span>Change Language:</span>
+        <select id="languageSelect" class="form-select" aria-label="Change Language">
+          <option selected>English</option>
+          <option>Spanish</option>
+          <option>French</option>
+        </select>
+      </label>
+    </nav>
+
+    <main>
+      <section class="thankyou-wrap" aria-labelledby="thankyouTitle">
+        <div class="thankyou-card">
+          <div class="success-icon" aria-hidden="true"><i class="bi bi-check-lg"></i></div>
+          <p class="thankyou-eyebrow">Submission Received</p>
+          <h2 id="thankyouTitle">Thank you for registering with WCS</h2>
+          <p>Your vendor registration has been submitted successfully. Our team will review the information and documents provided, then follow up by email with any updates or next steps.</p>
+          <a class="primary-action" href="review&submit.html">Back to Review</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="portal-footer">
+      <strong>Wildlife Conservation Society</strong>
+      <span>2300 Southern Boulevard Bronx, New York 10460</span>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
